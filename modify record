@@ -1,124 +1,138 @@
-#include"student.h"
-void modifyrecord(std *ptr)
+#include "student.h"
+
+void modifyrecord(std *head)
 {
+    std *curr;
+    std *selected = NULL;
+    int rollno, matches = 0;
+    char op, name[50];
+    float percentage;
 
-        int rln,co=0;
-        char op,name[50];
-        if(ptr==0)
+    if (head == NULL)
+    {
+        printf("No records found\n");
+        return;
+    }
+
+    printf("Select the record to search for modification:\n");
+    printf("R/r : Search by roll number\n");
+    printf("N/n : Search by name\n");
+    printf("P/p : Search by percentage\n");
+    if (scanf(" %c", &op) != 1)
+        return;
+
+    switch (op)
+    {
+        case 'R':
+        case 'r':
+            printf("Enter roll number: ");
+            if (scanf("%d", &rollno) != 1)
+                return;
+
+            for (curr = head; curr != NULL; curr = curr->next)
+            {
+                if (curr->rollno == rollno)
+                {
+                    selected = curr;
+                    break;
+                }
+            }
+            break;
+
+        case 'N':
+        case 'n':
+            printf("Enter name: ");
+            if (scanf("%49s", name) != 1)
+                return;
+
+            for (curr = head; curr != NULL; curr = curr->next)
+            {
+                if (strcmp(curr->name, name) == 0)
+                {
+                    selected = curr;
+                    matches++;
+                }
+            }
+            break;
+
+        case 'P':
+        case 'p':
+            printf("Enter percentage: ");
+            if (scanf("%f", &percentage) != 1)
+                return;
+
+            for (curr = head; curr != NULL; curr = curr->next)
+            {
+                if (curr->percentage == percentage)
+                {
+                    selected = curr;
+                    matches++;
+                }
+            }
+            break;
+
+        default:
+            printf("Unknown choice\n");
+            return;
+    }
+
+    if (selected == NULL)
+    {
+        printf("No matching record found.\n");
+        return;
+    }
+
+    if (matches > 1)
+    {
+        printf("More than one matching record found:\n");
+        for (curr = head; curr != NULL; curr = curr->next)
         {
-                printf("No records found\n");
-                return ;
-        }
-        printf("Enter Which record to search for modification\n");
-
-        printf("Select R/r : Search by roll number \nN/n : Search by name \nP/p : Search by percentage\n");
-
-        printf("Enter ur choice\n");
-        scanf(" %c",&op);
-        switch(op)
-        {
-                case 'R':
-                case'r':
-                        {
-                                printf("Eneter rollno to search student record \n");
-                                scanf(" %d",&rln);
-                                while(ptr)
-                                {
-                                        if(ptr->rollno==rln)
-                                        {
-                                                printf("%d %s %f\n",ptr->rollno,ptr->name,ptr->percentage);
-                                                printf("Enter Updated name & percentage\n");
-                                                scanf("%s %f",ptr->name,&ptr->percentage);
-                                        }
-                                        ptr=ptr->next;
-                                }
-                        }
-                        break;
-
-
-                case'N':
-                case 'n':{
-                                 std *mod;
-                                 printf("Enter name \n");
-                                 scanf(" %s",name);
-                                 while(ptr)
-                                 {
-                                         if((strcmp(name,ptr->name))==0)
-                                         {
-                                                 mod=ptr->next;
-n:
-                                                 while(mod)
-                                                 {
-                                                         if((strcmp(ptr->name,mod->name))==0)
-                                                         {
-                                                                 co++;
-                                                                 if(co==1)
-                                                                 {
-                                                                         printf("\nMore than One Records Found..\n");
-                                                                         printf("\n%d %s %f\n",ptr->rollno,ptr->name,ptr->percentage);
-                                                                 }
-                                                                 printf("%d %s %f\n",mod->rollno,mod->name,mod->percentage);
-                                                         }
-                                                         mod=mod->next;
-                                                 }
-                                                 if(co>0)
-                                                         goto n;
-                                                 printf("\n%d %s %f\n",ptr->rollno,ptr->name,ptr->percentage);
-                                                 printf("\nEnter name and percentage to Modify : ");
-                                                 scanf("%s %f",ptr->name,&ptr->percentage);
-                                                 printf("\nModified Successfully..\n");
-                                                 return;
-                                         }
-                                         ptr=ptr->next;
-                                 }
-                                 printf("\033[31m\nInvalid Name....\n\033[0m");
-                         }
-
-                         break;
-
-                case 'P':
-                case 'p':{
-                                 float p;
-                                 printf("\nEnter percentage : ");
-                                 scanf(" %f",&p);
-                                 std *after;
-                                 while(ptr)
-                                 {
-                                         if(p==ptr->percentage)
-                                         {
-                                                 after=ptr->next;
-o:
-                                                 while(after)
-                                                 {
-                                                         if(ptr->percentage==after->percentage)
-                                                         {
-                                                                 co++;
-                                                                 if(co==1)
-                                                                 {
-                                                                         printf("\nMore than One Records Found..\n");
-                                                                         printf("\n%d %s %f\n",ptr->rollno,ptr->name,ptr->percentage);
-                                                                 }
-                                                                 printf("%d %s %f\n",after->rollno,after->name,after->percentage);
-                                                         }
-                                                         after=after->next;
-                                                 }
-                                                 if(co>0)
-                                                         goto o;
-                                                 printf("\n%d %s %f\n",ptr->rollno,ptr->name,ptr->percentage);
-                                                 printf("\nEnter name and percentage to Modify : ");
-                                                 scanf("%s %f",ptr->name,&ptr->percentage);
-                                                 printf("\nModified Successfully..\n");
-                                                 return;
-                                         }
-                                         ptr=ptr->next;
-                                 }
-                                 printf("\033[31m\nInvalid Percentage....\n\033[0m");
-
-                         }
-                         break;
-
-
-
+            if ((op == 'N' || op == 'n') && strcmp(curr->name, name) == 0)
+                printf("%d  %s  %.2f\n", curr->rollno, curr->name, curr->percentage);
+            else if ((op == 'P' || op == 'p') && curr->percentage == percentage)
+                printf("%d  %s  %.2f\n", curr->rollno, curr->name, curr->percentage);
         }
 
+        printf("Enter the roll number of the record to modify: ");
+        if (scanf("%d", &rollno) != 1)
+            return;
+
+        selected = NULL;
+        for (curr = head; curr != NULL; curr = curr->next)
+        {
+            if (curr->rollno == rollno &&
+                ((op == 'N' || op == 'n') ? strcmp(curr->name, name) == 0
+                                          : curr->percentage == percentage))
+            {
+                selected = curr;
+                break;
+            }
+        }
+
+        if (selected == NULL)
+        {
+            printf("No matching record with that roll number.\n");
+            return;
+        }
+    }
+
+    printf("Selected record: %d  %s  %.2f\n",
+           selected->rollno, selected->name, selected->percentage);
+    printf("Enter updated name and percentage: ");
+
+    if (scanf("%49s %f", name, &percentage) != 2)
+    {
+        printf("Invalid input. Record was not modified.\n");
+        return;
+    }
+
+    if (percentage < 0.0f || percentage > 100.0f)
+    {
+        printf("Percentage must be between 0 and 100.\n");
+        return;
+    }
+
+    strcpy(selected->name, name);
+    selected->percentage = percentage;
+    printf("Record modified successfully.\n");
 }
