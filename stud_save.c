@@ -1,22 +1,32 @@
-#include"student.h"
+#include "student.h"
+
 void saverecfile(std *ptr)
 {
-        if(ptr==0)
+    FILE *fp = fopen("stud.dat", "w");
+    if (fp == NULL)
+    {
+        printf("Unable to open stud.dat for writing\n");
+        return;
+    }
+
+    /* Open in write mode even for an empty list so old records are cleared. */
+    while (ptr != NULL)
+    {
+        if (fprintf(fp, "%d %s %.2f\n",
+                    ptr->rollno, ptr->name, ptr->percentage) < 0)
         {
-                printf("No records found\n");
-                return ;
+            printf("Error while writing student records\n");
+            fclose(fp);
+            return;
         }
-        FILE *fp=fopen("stud.dat","w");
-        if(fp==0)
-        {
-                printf("file not found\n");
-                return;
-        }
-        while(ptr)
-        {
-                fprintf(fp,"%d %s %f\n",ptr->rollno,ptr->name,ptr->percentage);
-                ptr=ptr->next;
-        }
-        fclose(fp);
-        printf("Successfully records saved in student.dat file\n ");
+        ptr = ptr->next;
+    }
+
+    if (fclose(fp) != 0)
+    {
+        printf("Error while closing stud.dat\n");
+        return;
+    }
+
+    printf("Student records saved successfully in stud.dat\n");
 }
