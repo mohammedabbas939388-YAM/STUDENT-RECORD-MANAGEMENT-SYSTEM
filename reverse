@@ -1,4 +1,4 @@
-#include "student.h"
+#include "header"
 
 void rev_list(std **ptr)
 {
