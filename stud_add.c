@@ -4,8 +4,7 @@ void addnode(std **ptr)
 {
     std *new_node;
     std *curr;
-    std *prev = NULL;
-    int rollno = 1;
+    int rollno = 0;
 
     new_node = malloc(sizeof(std));
     if (new_node == NULL)
@@ -29,22 +28,30 @@ void addnode(std **ptr)
         return;
     }
 
-    /* Keep roll numbers in ascending order and reuse the first free number. */
+    /*
+     * Choose a new roll number above the current maximum. This remains
+     * unique even after the list has been sorted by name or percentage.
+     */
     curr = *ptr;
-    while (curr != NULL && curr->rollno == rollno)
+    while (curr != NULL)
     {
-        prev = curr;
+        if (curr->rollno > rollno)
+            rollno = curr->rollno;
         curr = curr->next;
-        rollno++;
     }
 
-    new_node->rollno = rollno;
-    new_node->next = curr;
+    new_node->rollno = rollno + 1;
+    new_node->next = NULL;
 
-    if (prev == NULL)
+    if (*ptr == NULL)
         *ptr = new_node;
     else
-        prev->next = new_node;
+    {
+        curr = *ptr;
+        while (curr->next != NULL)
+            curr = curr->next;
+        curr->next = new_node;
+    }
 
-    printf("Record added successfully. Roll number: %d\n", rollno);
+    printf("Record added successfully. Roll number: %d\n", new_node->rollno);
 }
