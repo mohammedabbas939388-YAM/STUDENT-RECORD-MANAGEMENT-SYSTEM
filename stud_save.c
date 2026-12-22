@@ -1,4 +1,4 @@
-#include "student.h"
+#include "header"
 
 void saverecfile(std *ptr)
 {
