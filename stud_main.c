@@ -1,4 +1,4 @@
-#include "student.h"
+#include "header"
 
 std *hdptr = NULL;
 
