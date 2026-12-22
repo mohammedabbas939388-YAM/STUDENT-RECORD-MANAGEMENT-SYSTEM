@@ -1,87 +1,80 @@
-#include"student.h"
+#include "student.h"
+
 int countnode(std *p)
 {
-        int c=0;
-        while(p)
-        {
-                c++;
-                p=p->next;
-        }
-        return c;
-
+    int c = 0;
+    while (p != NULL)
+    {
+        c++;
+        p = p->next;
+    }
+    return c;
 }
+
 void sort(std *ptr)
 {
-        std *qtr,tem;
-        char op;
-        if(ptr==0)
+    std *curr, *next;
+    std temp;
+    char op;
+    int i, count;
+
+    if (ptr == NULL)
+    {
+        printf("No records found\n");
+        return;
+    }
+
+    if (ptr->next == NULL)
+    {
+        printf("Only one record is present; sorting is not needed.\n");
+        return;
+    }
+
+    printf("Select N/n for sorting by name\n");
+    printf("Select P/p for sorting by percentage\n");
+    if (scanf(" %c", &op) != 1)
+        return;
+
+    if (op != 'n' && op != 'N' && op != 'p' && op != 'P')
+    {
+        printf("Invalid sorting choice\n");
+        return;
+    }
+
+    count = countnode(ptr);
+
+    for (i = 0; i < count - 1; i++)
+    {
+        curr = ptr;
+        while (curr->next != NULL)
         {
-                printf("No record found\n");
-               return ;
+            next = curr->next;
+
+            if (((op == 'n' || op == 'N') &&
+                 strcmp(curr->name, next->name) > 0) ||
+                ((op == 'p' || op == 'P') &&
+                 curr->percentage > next->percentage))
+            {
+                /* Swap the complete student record, not just selected fields. */
+                temp.rollno = curr->rollno;
+                strcpy(temp.name, curr->name);
+                temp.percentage = curr->percentage;
+
+                curr->rollno = next->rollno;
+                strcpy(curr->name, next->name);
+                curr->percentage = next->percentage;
+
+                next->rollno = temp.rollno;
+                strcpy(next->name, temp.name);
+                next->percentage = temp.percentage;
+            }
+
+            curr = curr->next;
         }
-        printf("Select N/n for Sort with name \nP/p for Sort with percentage\n");
-        scanf(" %c",&op);
-        switch(op)
-        {
-                case 'n':
-                case 'N':
-                        {
-                                int i=0,j=0,c=countnode(ptr);
-                                for(i=0;i<c-1;i++)
-                                {
-                                        qtr=ptr->next;
-                                        for(j=0;j<c-1-i;j++)
-                                        {
-                                                if(strcmp(ptr->name,qtr->name)>0)
-                                                {
-                                                        strcpy(tem.name,ptr->name);
-                                                        tem.percentage=ptr->percentage;
+    }
 
-                                                        strcpy(ptr->name,qtr->name);
-                                                        ptr->percentage=qtr->percentage;
-
-                                                        strcpy(qtr->name,tem.name);
-                                                        qtr->percentage=tem.percentage;
-                                                }
-                                                qtr=qtr->next;
-
-                                        }
-                                        ptr=ptr->next;
-                                }
-                                printf("Sorted successfully with name\n");
-                        }
-                        break;
-                case 'p':
-                case 'P':
-                        {
-                                int i=0,j=0,c=countnode(ptr);
-                                for(i=0;i<c-1;i++)
-                                {
-                                        qtr=ptr->next;
-                                        for(j=0;j<c-1-i;j++)
-                                        {
-                                                if((ptr->name)<(qtr->name))
-                                                {
-                                                        strcpy(tem.name,ptr->name);
-                                                        tem.percentage=ptr->percentage;
-
-                                                        strcpy(ptr->name,qtr->name);
-                                                        ptr->percentage=qtr->percentage;
-
-                                                        strcpy(qtr->name,tem.name);
-                                                        qtr->percentage=tem.percentage;
-                                                }
-                                                qtr=qtr->next;
-
-                                        }
-                                        ptr=ptr->next;
-                                }
-                                printf("Sorted successfully with percentage\n");
-
-
-                        }
-                        break;
-
-
-        }
+    if (op == 'n' || op == 'N')
+        printf("Records sorted successfully by name.\n");
+    else
+        printf("Records sorted successfully by percentage.\n");
 }
