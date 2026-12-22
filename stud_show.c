@@ -1,4 +1,4 @@
-#include"student.h"
+#include "header"
 void displayrecords(std *ptr)
 {
         std *dis=ptr;
