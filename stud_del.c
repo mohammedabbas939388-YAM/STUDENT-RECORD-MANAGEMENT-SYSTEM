@@ -1,4 +1,4 @@
-#include "student.h"
+#include "header"
 
 void deletenode(std **ptr)
 {
