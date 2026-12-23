@@ -4,8 +4,7 @@ void addnode(std **ptr)
 {
     std *new_node;
     std *curr;
-    int rollno = 0;
-
+   
     new_node = malloc(sizeof(std));
     if (new_node == NULL)
     {
@@ -28,30 +27,40 @@ void addnode(std **ptr)
         return;
     }
 
-    /*
-     * Choose a new roll number above the current maximum. This remains
-     * unique even after the list has been sorted by name or percentage.
-     */
+    int rollno = 1;
+int exists;
+
+/* 1. Find the smallest positive rollno not currently used anywhere in the list */
+while (1) {
+    exists = 0;
     curr = *ptr;
-    while (curr != NULL)
-    {
-        if (curr->rollno > rollno)
-            rollno = curr->rollno;
+    while (curr != NULL) {
+        if (curr->rollno == rollno) {
+            exists = 1;
+            break;
+        }
         curr = curr->next;
     }
-
-    new_node->rollno = rollno + 1;
-    new_node->next = NULL;
-
-    if (*ptr == NULL)
-        *ptr = new_node;
-    else
-    {
-        curr = *ptr;
-        while (curr->next != NULL)
-            curr = curr->next;
-        curr->next = new_node;
+    if (!exists) {
+        break; /* Found an unused roll number */
     }
+    rollno++;
+}
+new->rollno = rollno;
 
-    printf("Record added successfully. Roll number: %d\n", new_node->rollno);
+/* 2. Insert 'new' into the list in ascending order of rollno */
+if (*ptr == NULL || (*ptr)->rollno > new->rollno) {
+    new->next = *ptr;
+    *ptr = new;
+} else {
+    curr = *ptr;
+    while (curr->next != NULL && curr->next->rollno < new->rollno) {
+        curr = curr->next;
+    }
+    new->next = curr->next;
+    curr->next = new;
+}
+
+printf("Record added successfully. Roll number: %d\n", new->rollno);
+
 }
